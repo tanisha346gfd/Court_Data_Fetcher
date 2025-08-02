@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Court Case Lookup</title>
+</head>
+<body>
+    <h2>Court Case Lookup</h2>
+    <form action="/fetch" method="post">
+        <label>Case Type:</label>
+        <input type="text" name="case_type" value="CS - CIVIL SUIT" required><br><br>
+        <label>Case Number:</label>
+        <input type="text" name="case_number" value="50" required><br><br>
+        <label>Filing Year:</label>
+        <input type="text" name="filing_year" value="2020" required><br><br>
+        <button type="submit">Fetch Details</button>
+    </form>
+
+    {% if result %}
+        {% if result.error %}
+            <p style="color:red;">❌ {{ result.error }}</p>
+        {% else %}
+            <h3>✅ Case Details:</h3>
+            <p><b>Parties:</b> {{ result.parsed.parties }}</p>
+            <p><b>Filing Date:</b> {{ result.parsed.filing_date }}</p>
+            <p><b>Next Hearing Date:</b> {{ result.parsed.hearing_date }}</p>
+            <p><b>Order PDF:</b> <a href="{{ result.parsed.pdf_link }}" target="_blank">Download</a></p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
